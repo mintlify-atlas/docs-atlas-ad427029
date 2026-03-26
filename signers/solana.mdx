@@ -1,0 +1,114 @@
+---
+title: "@turnkey/solana"
+description: "Turnkey Signer for Solana"
+---
+
+`@turnkey/solana` provides a `TurnkeySigner` class compatible with `@solana/web3.js`. It supports signing legacy transactions, versioned transactions, and raw messages using Turnkey's EdDSA signing infrastructure.
+
+## Installation
+
+<CodeGroup>
+
+```bash npm
+npm install @turnkey/solana
+```
+
+```bash pnpm
+pnpm add @turnkey/solana
+```
+
+```bash yarn
+yarn add @turnkey/solana
+```
+
+</CodeGroup>
+
+## Usage
+
+<Steps>
+  <Step title="Create a Turnkey client">
+    ```typescript
+    import { TurnkeyClient } from "@turnkey/http";
+    import { ApiKeyStamper } from "@turnkey/api-key-stamper";
+
+    const turnkeyClient = new TurnkeyClient(
+      { baseUrl: "https://api.turnkey.com" },
+      new ApiKeyStamper({
+        apiPublicKey: "your-api-public-key",
+        apiPrivateKey: "your-api-private-key",
+      }),
+    );
+    ```
+  </Step>
+
+  <Step title="Initialize TurnkeySigner">
+    ```typescript
+    import { TurnkeySigner } from "@turnkey/solana";
+
+    const turnkeySigner = new TurnkeySigner({
+      organizationId: "your-organization-id",
+      client: turnkeyClient,
+    });
+    ```
+  </Step>
+
+  <Step title="Sign a transaction">
+    Pass a `Transaction` or `VersionedTransaction` from `@solana/web3.js` along with the Solana address to sign with.
+
+    ```typescript
+    import {
+      Connection,
+      SystemProgram,
+      Transaction,
+      PublicKey,
+      clusterApiUrl,
+    } from "@solana/web3.js";
+
+    const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
+    const fromAddress = "your-solana-address";
+
+    const { blockhash } = await connection.getLatestBlockhash();
+
+    const transaction = new Transaction().add(
+      SystemProgram.transfer({
+        fromPubkey: new PublicKey(fromAddress),
+        toPubkey: new PublicKey("recipient-address"),
+        lamports: 1_000_000, // 0.001 SOL
+      }),
+    );
+    transaction.recentBlockhash = blockhash;
+    transaction.feePayer = new PublicKey(fromAddress);
+
+    const signedTx = await turnkeySigner.signTransaction(transaction, fromAddress);
+    const txSignature = await connection.sendRawTransaction(signedTx.serialize());
+    console.log(`Transaction sent: ${txSignature}`);
+    ```
+  </Step>
+</Steps>
+
+## `TurnkeySigner` constructor options
+
+<ParamField path="organizationId" type="string" required>
+  Your Turnkey organization ID (or sub-organization ID).
+</ParamField>
+
+<ParamField path="client" type="TurnkeyClient | TurnkeyBrowserClient | TurnkeyServerClient | TurnkeySDKClientBase" required>
+  A Turnkey client instance.
+</ParamField>
+
+## Available methods
+
+| Method | Description |
+|---|---|
+| `signTransaction(tx, fromAddress, organizationId?)` | Signs a `Transaction` or `VersionedTransaction` and returns the signed transaction object. |
+| `addSignature(tx, fromAddress, organizationId?)` | Adds a Turnkey signature to an existing transaction in place. |
+| `signAllTransactions(txs, fromAddress, organizationId?)` | Signs an array of transactions in a single batch request. |
+| `signMessage(message, fromAddress, organizationId?)` | Signs a raw `Uint8Array` message. Returns the signature as a `Uint8Array`. |
+
+<Note>
+  Solana uses EdDSA (Ed25519). Unlike ECDSA, EdDSA does not support signing pre-hashed digests — Turnkey always signs the full message payload.
+</Note>
+
+## Examples
+
+- [`with-solana`](https://github.com/tkhq/sdk/tree/main/examples/with-solana): create a new Solana address, then sign and broadcast a transaction on Solana devnet

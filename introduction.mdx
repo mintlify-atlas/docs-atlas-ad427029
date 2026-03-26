@@ -1,0 +1,72 @@
+---
+title: "Introduction"
+description: "Turnkey TypeScript SDK overview"
+---
+
+Turnkey is secure, non-custodial wallet infrastructure. The TypeScript SDK lets you embed Turnkey-powered wallets directly into your web, mobile, and server applications — without ever taking custody of user keys.
+
+The SDK is organized as a monorepo of focused packages. Most applications only need one primary package, plus optional chain-specific signers if they need to sign transactions for a particular blockchain.
+
+## Primary SDK packages
+
+These packages expose the main functionality required to build Turnkey-powered applications. Choose the one that matches your environment.
+
+<Columns cols={2}>
+  <Card title="@turnkey/react-wallet-kit" icon="react" href="/packages/react-wallet-kit">
+    The fastest way to add embedded wallets to a React web application. Includes a pre-built authentication modal, UI components, and the `useTurnkey` hook. Works with or without your own backend.
+  </Card>
+  <Card title="@turnkey/react-native-wallet-kit" icon="mobile" href="/packages/react-native-wallet-kit">
+    Hooks and utilities for React Native (Expo or bare). Supports passkeys, OTP, and OAuth on iOS and Android.
+  </Card>
+  <Card title="@turnkey/core" icon="cube" href="/packages/core">
+    Low-level TypeScript client for non-React environments such as Angular, Vue, or Svelte. Also used for advanced or custom integrations that need direct access to Turnkey's APIs.
+  </Card>
+  <Card title="@turnkey/sdk-server" icon="server" href="/packages/sdk-server">
+    Server-side client with express proxy handlers and server actions. Use this to authenticate Turnkey requests from a Node.js backend.
+  </Card>
+</Columns>
+
+<Note>
+  `@turnkey/react-wallet-kit` is built on `@turnkey/core`, which in turn wraps `@turnkey/http`. In most cases you only need the top-level package for your environment — the lower-level packages are handled automatically.
+</Note>
+
+## Blockchain signers
+
+These packages add signing support for specific chains and libraries, built on top of the primary SDK packages.
+
+<Columns cols={2}>
+  <Card title="@turnkey/ethers" icon="ethereum" href="/signers/ethers">
+    Drop-in `TurnkeySigner` for ethers.js v5 and v6.
+  </Card>
+  <Card title="@turnkey/viem" icon="bolt" href="/signers/viem">
+    Custom account for viem, compatible with wagmi and other viem-based tooling.
+  </Card>
+  <Card title="@turnkey/solana" icon="coins" href="/signers/solana">
+    Signer for `@solana/web3.js` on mainnet and devnet.
+  </Card>
+  <Card title="@turnkey/cosmjs" icon="globe" href="/signers/cosmjs">
+    Signer for CosmJS, supporting Cosmos-based chains.
+  </Card>
+  <Card title="@turnkey/eip-1193-provider" icon="plug" href="/signers/eip-1193-provider">
+    Standard EIP-1193 Ethereum provider, compatible with any EVM chain or wallet library.
+  </Card>
+</Columns>
+
+## Advanced and lower-level packages
+
+For highly specialized implementations, Turnkey also exposes the lower-level stamping and encryption libraries used internally by the primary packages.
+
+<Warning>
+  These packages are not intended for direct use in most applications. Build on the primary SDK packages listed above unless you have a specific reason to go lower.
+</Warning>
+
+| Package | Description |
+|---|---|
+| `@turnkey/http` | Fully typed, low-level HTTP client for the Turnkey API |
+| `@turnkey/api-key-stamper` | Sign requests with a server-side API key |
+| `@turnkey/webauthn-stamper` | Sign requests with a WebAuthn / passkey credential |
+| `@turnkey/iframe-stamper` | Sign requests inside a sandboxed iframe |
+| `@turnkey/wallet-stamper` | Sign requests with an external wallet |
+| `@turnkey/indexed-db-stamper` | Sign requests using an unextractable P-256 key stored in IndexedDB |
+| `@turnkey/crypto` | P-256 key generation, HPKE encryption, and decryption utilities |
+| `@turnkey/encoding` | Encoding and decoding helpers used internally by the SDK |

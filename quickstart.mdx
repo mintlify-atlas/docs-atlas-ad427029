@@ -1,80 +1,224 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Get started with the Turnkey TypeScript SDK in minutes"
 ---
 
-## Get started in three steps
+This guide walks you through integrating Turnkey into a React application using `@turnkey/react-wallet-kit`. It is the recommended path for most web applications.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+- Node.js 18 or later
+- A Turnkey account with an organization created ([sign up at app.turnkey.com](https://app.turnkey.com))
+- Your **Organization ID** from the Turnkey dashboard
+- An **Auth Proxy Config ID** from the Turnkey dashboard
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Tip>
+  The Auth Proxy Config ID is found in the Turnkey dashboard under **Auth Proxy**. It enables the SDK to authenticate browser-side requests through Turnkey's managed proxy without exposing your server API keys to the client.
+</Tip>
 
-### Step 2: Deploy your changes
+## React quickstart
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+<Steps>
+  <Step title="Install @turnkey/react-wallet-kit">
+    Add the package to your project using your preferred package manager.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <CodeGroup>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash npm
+    npm install @turnkey/react-wallet-kit
+    ```
 
-### Step 3: Go live
+    ```bash pnpm
+    pnpm add @turnkey/react-wallet-kit
+    ```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash yarn
+    yarn add @turnkey/react-wallet-kit
+    ```
+
+    </CodeGroup>
+
+    If you are starting from scratch, first create a Next.js app:
+
+    ```bash terminal
+    npx create-next-app@latest
+    ```
+  </Step>
+
+  <Step title="Set up environment variables">
+    Add your Turnkey credentials to your environment file. In a Next.js project, use `.env.local`.
+
+    ```bash .env.local
+    NEXT_PUBLIC_ORGANIZATION_ID=your-organization-id
+    NEXT_PUBLIC_AUTH_PROXY_CONFIG_ID=your-auth-proxy-config-id
+    ```
+
+    Both values are available in the Turnkey dashboard.
+  </Step>
+
+  <Step title="Wrap your app with TurnkeyProvider">
+    With Next.js App Router, keep `app/layout.tsx` as a server component and create a separate `app/providers.tsx` client wrapper. This is required to pass callbacks (such as `onError`), which must be defined in a client component.
+
+    ```tsx app/providers.tsx
+    "use client";
+
+    import {
+      TurnkeyProvider,
+      TurnkeyProviderConfig,
+    } from "@turnkey/react-wallet-kit";
+
+    const turnkeyConfig: TurnkeyProviderConfig = {
+      organizationId: process.env.NEXT_PUBLIC_ORGANIZATION_ID!,
+      authProxyConfigId: process.env.NEXT_PUBLIC_AUTH_PROXY_CONFIG_ID!,
+    };
+
+    export function Providers({ children }: { children: React.ReactNode }) {
+      return <TurnkeyProvider config={turnkeyConfig}>{children}</TurnkeyProvider>;
+    }
+    ```
+
+    You can also add an `onError` callback to handle errors in one place:
+
+    ```tsx app/providers.tsx
+    <TurnkeyProvider
+      config={turnkeyConfig}
+      callbacks={{
+        onError: (error) => console.error("Turnkey error:", error),
+      }}
+    >
+      {children}
+    </TurnkeyProvider>
+    ```
+
+    Then import and use your `Providers` wrapper in `app/layout.tsx`. Import the SDK styles here too.
+
+    ```tsx app/layout.tsx
+    import "@turnkey/react-wallet-kit/styles.css";
+    import "./globals.css";
+    import { Providers } from "./providers";
+
+    export default function RootLayout({
+      children,
+    }: {
+      children: React.ReactNode;
+    }) {
+      return (
+        <html lang="en">
+          <body>
+            <Providers>{children}</Providers>
+          </body>
+        </html>
+      );
+    }
+    ```
+
+    <Note>
+      Keeping `layout.tsx` as a server component maintains optimal rendering and avoids making your entire app client-side. Centralizing Turnkey setup in `providers.tsx` keeps configuration, styles, and callbacks in one place.
+    </Note>
+  </Step>
+
+  <Step title="Add a login button">
+    The easiest way to handle authentication is with the `handleLogin` function from the `useTurnkey` hook. Calling it opens a modal with all authentication methods you have enabled in your Turnkey dashboard.
+
+    ```tsx components/LoginButton.tsx
+    "use client";
+
+    import { useTurnkey } from "@turnkey/react-wallet-kit";
+
+    function LoginButton() {
+      const { handleLogin } = useTurnkey();
+
+      return <button onClick={handleLogin}>Login / Sign Up</button>;
+    }
+    ```
+
+    The `handleLogin` function supports passkeys, email OTP, SMS OTP, and OAuth providers (Google, Apple, Facebook, X, Discord) — whichever you have enabled in your Auth Proxy Config.
+  </Step>
+
+  <Step title="Access the wallet after login">
+    After authentication, the `useTurnkey` hook exposes the current `session`, `user`, and `wallets` state. You can use these to show wallet addresses or trigger signing operations.
+
+    ```tsx components/WalletDisplay.tsx
+    "use client";
+
+    import { useTurnkey } from "@turnkey/react-wallet-kit";
+
+    export function WalletDisplay() {
+      const { session, user, wallets } = useTurnkey();
+
+      if (!session) {
+        return <p>Not logged in.</p>;
+      }
+
+      return (
+        <div>
+          <p>Logged in as: {user?.username}</p>
+          <ul>
+            {wallets.map((wallet) => (
+              <li key={wallet.walletId}>{wallet.walletName}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+    ```
+  </Step>
+</Steps>
+
+## Server-side quickstart
+
+To interact with the Turnkey API from a Node.js backend, use `@turnkey/sdk-server`.
+
+<CodeGroup>
+
+```bash npm
+npm install @turnkey/sdk-server
+```
+
+```bash pnpm
+pnpm add @turnkey/sdk-server
+```
+
+```bash yarn
+yarn add @turnkey/sdk-server
+```
+
+</CodeGroup>
+
+Instantiate the server client and set up a proxy handler:
+
+```javascript server.js
+const { Turnkey } = require("@turnkey/sdk-server");
+const fs = require("fs");
+
+// Load config containing API credentials, base URL, and org ID
+const turnkeyConfig = JSON.parse(fs.readFileSync("./turnkey.json", "utf8"));
+
+const turnkeyServerClient = new Turnkey(turnkeyConfig);
+
+// Attach a proxy endpoint to forward authenticated requests from the browser
+const turnkeyProxyHandler = turnkeyServerClient.expressProxyHandler({});
+
+app.post("/apiProxy", turnkeyProxyHandler);
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+```
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+<Columns cols={2}>
+  <Card title="Core concepts" icon="lightbulb" href="/concepts">
+    Learn about organizations, sub-organizations, wallets, stampers, and how Turnkey's auth model works.
+  </Card>
+  <Card title="@turnkey/react-wallet-kit" icon="react" href="/packages/react-wallet-kit">
+    Full reference for the React Wallet Kit package, including all config options and hook methods.
+  </Card>
+  <Card title="Authentication guide" icon="lock" href="/guides/authentication">
+    Deep dive into authentication flows: passkeys, OTP, OAuth, and wallet-based login.
+  </Card>
+  <Card title="Blockchain signers" icon="link" href="/signers/ethers">
+    Connect a Turnkey wallet to ethers.js, viem, Solana, or CosmJS.
+  </Card>
+</Columns>

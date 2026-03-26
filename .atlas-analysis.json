@@ -1,0 +1,112 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Turnkey TypeScript SDK",
+  "projectDescription": "A TypeScript SDK monorepo for integrating Turnkey's secure wallet infrastructure into web, mobile, and server applications across multiple blockchain ecosystems.",
+  "theme": "luma",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "concepts"
+            ]
+          },
+          {
+            "group": "SDK Packages",
+            "pages": [
+              "packages/react-wallet-kit",
+              "packages/react-native-wallet-kit",
+              "packages/core",
+              "packages/sdk-server"
+            ]
+          },
+          {
+            "group": "Blockchain Signers",
+            "pages": [
+              "signers/ethers",
+              "signers/viem",
+              "signers/solana",
+              "signers/cosmjs",
+              "signers/eip-1193-provider"
+            ]
+          },
+          {
+            "group": "Authentication & Stampers",
+            "pages": [
+              "stampers/overview",
+              "stampers/api-key-stamper",
+              "stampers/webauthn-stamper",
+              "stampers/iframe-stamper",
+              "stampers/wallet-stamper"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/authentication",
+              "guides/wallet-management",
+              "guides/server-setup",
+              "guides/examples"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "HTTP Client",
+            "pages": [
+              "api/http-client",
+              "api/activity-polling",
+              "api/types"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/crypto",
+              "api/encoding"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Embedded wallet integration for React and React Native via TurnkeyProvider",
+    "Server-side API client with proxy handler support for secure backend integration",
+    "Multi-chain signing support for Ethereum (Ethers/Viem), Solana, Cosmos, and EVM chains",
+    "Multiple authentication stampers: API key, WebAuthn/passkey, iframe, wallet, and IndexedDB",
+    "EIP-1193 compatible Ethereum provider for broad ecosystem compatibility",
+    "Gasless transaction support via EIP-7702 and paymaster integration",
+    "Sub-organization management for multi-tenant wallet architectures",
+    "Fully typed HTTP client with async polling for Turnkey API mutations"
+  ],
+  "publicApiSurface": [
+    "@turnkey/react-wallet-kit: TurnkeyProvider, useTurnkey, handleLogin",
+    "@turnkey/react-native-wallet-kit: TurnkeyProvider, useTurnkey, loginWithPasskey, loginWithOtp",
+    "@turnkey/core: TurnkeyClient, TurnkeyClientMethods",
+    "@turnkey/sdk-server: Turnkey, TurnkeyServerClient, TurnkeyApiClient, server.*",
+    "@turnkey/http: TurnkeyClient, withAsyncPolling, TurnkeyActivityError",
+    "@turnkey/ethers: TurnkeySigner",
+    "@turnkey/viem: TurnkeyWalletClient",
+    "@turnkey/solana: TurnkeySigner",
+    "@turnkey/cosmjs: TurnkeySigner",
+    "@turnkey/eip-1193-provider: createEIP1193Provider",
+    "@turnkey/api-key-stamper: ApiKeyStamper",
+    "@turnkey/webauthn-stamper: WebauthnStamper",
+    "@turnkey/iframe-stamper: IframeStamper",
+    "@turnkey/wallet-stamper: WalletStamper",
+    "@turnkey/crypto: P256 key generation and encryption utilities",
+    "@turnkey/encoding: encoding/decoding utilities"
+  ]
+}

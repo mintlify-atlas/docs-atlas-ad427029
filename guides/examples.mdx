@@ -1,0 +1,262 @@
+---
+title: "Code examples"
+description: "Full-stack Turnkey application examples and demos"
+---
+
+The Turnkey SDK repository includes a wide range of runnable examples. Some are available as instant Stackblitz environments; others require a local Node.js installation. Each example has its own README with setup instructions.
+
+## Stackblitz examples
+
+These examples run entirely in the browser with no local setup required.
+
+<CardGroup cols={2}>
+  <Card
+    title="email-auth-local-storage"
+    icon="envelope"
+    href="https://stackblitz.com/edit/stackblitz-starters-pyyw59"
+  >
+    NextJS email auth flow using a locally stored target embedded key.
+  </Card>
+  <Card
+    title="with-eth-passkey-signers"
+    icon="key"
+    href="https://stackblitz.com/edit/stackblitz-starters-2psu3g"
+  >
+    NextJS app for creating sub-organizations and signing messages via Viem or Ethers with passkeys.
+  </Card>
+  <Card
+    title="with-solana"
+    icon="circle"
+    href="https://stackblitz.com/edit/stackblitz-starters-xeb93i"
+  >
+    Create a Solana address, then sign and broadcast a transaction on Solana devnet.
+  </Card>
+  <Card
+    title="with-solana-passkeys"
+    icon="shield"
+    href="https://stackblitz.com/edit/stackblitz-starters-h5pmnu"
+  >
+    NextJS app for creating sub-organizations, signing messages, and sponsor transactions on Solana using passkeys.
+  </Card>
+</CardGroup>
+
+## Ethereum signing
+
+<CardGroup cols={2}>
+  <Card
+    title="with-ethers"
+    icon="ethereum"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-ethers"
+  >
+    Create an Ethereum address, then sign and broadcast a transaction using the Ethers signer with Infura.
+  </Card>
+  <Card
+    title="with-viem"
+    icon="ethereum"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-viem"
+  >
+    Sign and broadcast a transaction using the Turnkey custom account and Infura.
+  </Card>
+  <Card
+    title="with-uniswap"
+    icon="arrows-rotate"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-uniswap"
+  >
+    Sign and broadcast a Uniswap v3 trade using the Ethers signer with Infura.
+  </Card>
+  <Card
+    title="with-gnosis"
+    icon="shield-halved"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-gnosis"
+  >
+    Create Ethereum addresses, configure a 3/3 Gnosis Safe, and execute a transaction from it.
+  </Card>
+  <Card
+    title="with-nonce-manager"
+    icon="list-ol"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-nonce-manager"
+  >
+    Sign and broadcast multiple transactions sequentially or optimistically using nonce management.
+  </Card>
+  <Card
+    title="with-eip-1193-provider"
+    icon="plug"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-eip-1193-provider"
+  >
+    NextJS app demonstrating the `@turnkey/eip-1193-provider` EIP-1193 compatible provider.
+  </Card>
+</CardGroup>
+
+## DeFi and account abstraction
+
+<CardGroup cols={2}>
+  <Card
+    title="with-biconomy-aa"
+    icon="cube"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-biconomy-aa"
+  >
+    Create a wallet, connect to Biconomy Nexus, and broadcast an EIP-1559 transaction via account abstraction.
+  </Card>
+  <Card
+    title="with-zerodev-aa"
+    icon="cube"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-zerodev-aa"
+  >
+    Instantiate a ZeroDev kernel account with a Turnkey signer and broadcast a UserOp.
+  </Card>
+  <Card
+    title="with-aave"
+    icon="water"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-aave"
+  >
+    Interact with Aave protocol using a Turnkey-managed wallet.
+  </Card>
+  <Card
+    title="with-0x"
+    icon="arrows-rotate"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-0x"
+  >
+    Execute token swaps using the 0x protocol with a Turnkey wallet.
+  </Card>
+</CardGroup>
+
+## Other chains
+
+<CardGroup cols={2}>
+  <Card
+    title="with-solana"
+    icon="circle"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-solana"
+  >
+    Create a Solana address, then sign and broadcast a transaction on Solana devnet.
+  </Card>
+  <Card
+    title="with-cosmjs"
+    icon="star"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-cosmjs"
+  >
+    Create a Cosmos address and sign a transaction on the Celestia testnet using CosmJS.
+  </Card>
+  <Card
+    title="with-bitcoin"
+    icon="bitcoin-sign"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-bitcoin"
+  >
+    Create a wallet, derive a BTC address, and sign and broadcast a transaction using BitcoinJS.
+  </Card>
+  <Card
+    title="with-sui"
+    icon="circle"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-sui"
+  >
+    Create a Sui address and sign transactions using a Turnkey-managed key.
+  </Card>
+  <Card
+    title="with-aptos"
+    icon="circle"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-aptos"
+  >
+    Create an Aptos address and sign transactions.
+  </Card>
+  <Card
+    title="with-ton"
+    icon="circle"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-ton"
+  >
+    Create a TON address and sign transactions.
+  </Card>
+</CardGroup>
+
+## Authentication patterns
+
+<CardGroup cols={2}>
+  <Card
+    title="email-auth"
+    icon="envelope"
+    href="https://github.com/tkhq/sdk/tree/main/examples/email-auth"
+  >
+    NextJS app demonstrating a complete email auth flow using Turnkey iframes.
+  </Card>
+  <Card
+    title="otp-auth"
+    icon="mobile"
+    href="https://github.com/tkhq/sdk/tree/main/examples/otp-auth"
+  >
+    OTP-based authentication flow using email or SMS.
+  </Card>
+  <Card
+    title="with-federated-passkeys"
+    icon="key"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-federated-passkeys"
+  >
+    NextJS app demonstrating federated, WebAuthn-powered authentication.
+  </Card>
+  <Card
+    title="with-wallet-stamper"
+    icon="wallet"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-wallet-stamper"
+  >
+    NextJS app demonstrating the `@turnkey/wallet-stamper` for wallet-based authentication.
+  </Card>
+  <Card
+    title="oauth"
+    icon="id-card"
+    href="https://github.com/tkhq/sdk/tree/main/examples/oauth"
+  >
+    OAuth-based authentication flow with social login providers.
+  </Card>
+  <Card
+    title="magic-link-auth"
+    icon="link"
+    href="https://github.com/tkhq/sdk/tree/main/examples/magic-link-auth"
+  >
+    Magic link authentication flow for passwordless login.
+  </Card>
+</CardGroup>
+
+## Wallet utilities
+
+<CardGroup cols={2}>
+  <Card
+    title="wallet-import-export"
+    icon="arrow-right-arrow-left"
+    href="https://github.com/tkhq/sdk/tree/main/examples/import-export-with-rwk"
+  >
+    NextJS app demonstrating complete wallet import and export flows.
+  </Card>
+  <Card
+    title="rebalancer"
+    icon="scale-balanced"
+    href="https://github.com/tkhq/sdk/tree/main/examples/rebalancer"
+  >
+    Demo showing how to manage multiple key types and users for portfolio rebalancing.
+  </Card>
+  <Card
+    title="sweeper"
+    icon="broom"
+    href="https://github.com/tkhq/sdk/tree/main/examples/sweeper"
+  >
+    Sweep funds from one address to another.
+  </Card>
+  <Card
+    title="trading-runner"
+    icon="chart-line"
+    href="https://github.com/tkhq/sdk/tree/main/examples/trading-runner"
+  >
+    Sample trading application using multiple private keys, users, policies, and Uniswap.
+  </Card>
+  <Card
+    title="deployer"
+    icon="rocket"
+    href="https://github.com/tkhq/sdk/tree/main/examples/deployer"
+  >
+    Compile and deploy a smart contract using a Turnkey-managed key.
+  </Card>
+  <Card
+    title="with-indexed-db"
+    icon="database"
+    href="https://github.com/tkhq/sdk/tree/main/examples/with-indexed-db"
+  >
+    Demonstrates secure request stamping using an unextractable key stored in the browser's IndexedDB.
+  </Card>
+</CardGroup>
